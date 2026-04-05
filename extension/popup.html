@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghostwriter Extension</title>
+    <style>
+      body {
+        margin: 0;
+        min-width: 320px;
+        padding: 18px;
+        font-family: Arial, sans-serif;
+        color: #1f1b18;
+        background: linear-gradient(180deg, #fff9f1 0%, #f0e1cb 100%);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+      }
+
+      p {
+        margin: 0 0 10px;
+        line-height: 1.4;
+      }
+
+      .card {
+        border-radius: 14px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(31, 27, 24, 0.08);
+      }
+
+      .pill {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(182, 70, 45, 0.12);
+        color: #8d311d;
+        font-weight: 700;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Ghostwriter</h1>
+      <p id="statusText">Checking this page for editable fields...</p>
+      <span class="pill">MVP scaffold</span>
+    </div>
+    <script src="./popup.js"></script>
+  </body>
+</html>

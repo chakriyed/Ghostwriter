@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghostwriter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Serif:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Voice-native writing assistant</p>
+        <h1>Ghostwriter helps users sound more like themselves.</h1>
+        <p class="hero-copy">
+          Import writing samples, build a style profile, and generate revisions
+          that preserve the user's tone instead of flattening it.
+        </p>
+        <div class="hero-pills">
+          <span>Web app</span>
+          <span>Browser extension</span>
+          <span>Privacy-first</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel panel-input">
+          <div class="panel-header">
+            <h2>Train the style profile</h2>
+            <p>Paste text from emails, notes, chats, or essays the user wrote.</p>
+          </div>
+
+          <label class="field">
+            <span>Writing samples</span>
+            <textarea
+              id="sourceText"
+              placeholder="Paste several paragraphs written by the user..."
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>Current draft</span>
+            <textarea
+              id="draftText"
+              placeholder="Paste the new draft that needs style-aware suggestions..."
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="buildProfileBtn" class="primary-btn">Build profile</button>
+            <button id="loadDemoBtn" class="secondary-btn">Load demo text</button>
+          </div>
+        </div>
+
+        <div class="panel panel-output">
+          <div class="panel-header">
+            <h2>Style profile</h2>
+            <p>Heuristics extracted from the writing samples.</p>
+          </div>
+
+          <div id="profileCards" class="profile-cards"></div>
+
+          <div class="panel-header suggestions-header">
+            <h2>Suggestions</h2>
+            <p>Rewrites that move the draft closer to the detected style.</p>
+          </div>
+          <div id="suggestionsList" class="suggestions-list"></div>
+        </div>
+      </section>
+
+      <section class="roadmap">
+        <div class="roadmap-card">
+          <h3>Source ingestion</h3>
+          <p>
+            Gmail can be integrated with OAuth. Messaging sources should prefer
+            consented export/import over unsafe scraping.
+          </p>
+        </div>
+        <div class="roadmap-card">
+          <h3>Extension flow</h3>
+          <p>
+            The extension can detect editable fields, fetch the style profile,
+            and suggest in-place rewrites while the user types.
+          </p>
+        </div>
+        <div class="roadmap-card">
+          <h3>Trust and privacy</h3>
+          <p>
+            Keep style extraction local by default and let users choose exactly
+            which samples contribute to their profile.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

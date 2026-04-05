@@ -1,0 +1,230 @@
+:root {
+  --bg: #f6efe4;
+  --panel: rgba(255, 252, 247, 0.88);
+  --panel-border: rgba(47, 35, 19, 0.12);
+  --text: #1f1b18;
+  --muted: #625446;
+  --accent: #b6462d;
+  --accent-dark: #8d311d;
+  --shadow: 0 18px 60px rgba(63, 38, 10, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(233, 115, 82, 0.24), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(183, 117, 52, 0.18), transparent 28%),
+    linear-gradient(135deg, #f8f2ea 0%, #eee0ca 100%);
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.hero,
+.panel,
+.roadmap-card {
+  backdrop-filter: blur(14px);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  border-radius: 36px;
+  padding: 40px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-family: "IBM Plex Serif", serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.95;
+}
+
+.hero-copy {
+  max-width: 700px;
+  margin: 20px 0 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.hero-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.hero-pills span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(182, 70, 45, 0.09);
+  border: 1px solid rgba(182, 70, 45, 0.16);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.panel-header h2,
+.roadmap-card h3 {
+  margin: 0;
+  font-family: "IBM Plex Serif", serif;
+}
+
+.panel-header p,
+.roadmap-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.field {
+  display: block;
+  margin-top: 18px;
+}
+
+.field span {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border: 1px solid rgba(31, 27, 24, 0.12);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font: inherit;
+  line-height: 1.55;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+textarea:focus {
+  outline: 2px solid rgba(182, 70, 45, 0.25);
+  border-color: rgba(182, 70, 45, 0.4);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  color: #fff8f2;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+}
+
+.secondary-btn {
+  color: var(--text);
+  background: rgba(31, 27, 24, 0.08);
+}
+
+.profile-cards,
+.suggestions-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.profile-card,
+.suggestion-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(31, 27, 24, 0.08);
+}
+
+.profile-card h3,
+.suggestion-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.profile-card p,
+.suggestion-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.suggestion-card strong {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.roadmap-card {
+  border-radius: 24px;
+  padding: 22px;
+}
+
+@media (max-width: 920px) {
+  .workspace,
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 28px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}
