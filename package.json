@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8000",
-    "check": "node --check src/app.js && node --check src/style-profile.js && node --check extension/content.js && node --check extension/popup.js"
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/app.js && node --check src/google-browser-auth.js && node --check src/google-sources.js && node --check src/style-profile.js && node --check extension/content.js && node --check extension/popup.js"
   }
 }

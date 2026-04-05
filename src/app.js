@@ -3,6 +3,7 @@ import {
   summarizeProfile,
   generateSuggestions,
 } from "./style-profile.js";
+import { initGoogleSources } from "./google-sources.js";
 
 const sourceText = document.querySelector("#sourceText");
 const draftText = document.querySelector("#draftText");
@@ -95,3 +96,11 @@ renderSuggestions([
     reason: "Build a profile from real writing samples, then compare a new draft against it to see style-aware guidance.",
   },
 ]);
+
+initGoogleSources({
+  getCurrentSamples: () => sourceText.value,
+  onImportSamples: (nextValue) => {
+    sourceText.value = nextValue;
+    rebuildProfile();
+  },
+});

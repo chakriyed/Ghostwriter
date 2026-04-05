@@ -4,11 +4,13 @@ Ghostwriter is a privacy-first writing assistant that learns a user's voice from
 
 This repository currently contains an MVP foundation with:
 
-- A static web app for importing writing samples and generating style-aware suggestions
+- A local web app for importing writing samples and generating style-aware suggestions
 - A browser extension scaffold that can run on editable pages
 - Shared style-analysis logic used by both the site and the extension
 - Notes about source integrations such as Gmail and WhatsApp
 - Minimal project scripts for local serving and syntax checks
+- A source-ingestion strategy in `docs/automatic-style-ingestion.md`
+- A browser-based Google OAuth starter for Gmail and Google Docs imports
 
 ## Vision
 
@@ -39,19 +41,34 @@ The long-term project has two surfaces:
     └── content.js
 ```
 
-## How to use the web MVP
+## How to run the app
 
 1. Run `npm run start`.
 2. Open `http://localhost:8000`.
 3. Use the app in the browser.
-4. Paste existing writing samples into the "Writing samples" field.
-5. Paste a draft into the "Current draft" field.
-6. Click `Build profile`.
-7. Review the detected style and rewrite suggestions.
+
+## Google source setup
+
+To enable Gmail and Google Docs connectors:
+
+1. Create a Google `Web application` OAuth client in Google Cloud.
+2. Add `http://localhost` and `http://localhost:8000` as `Authorized JavaScript origins`.
+3. Run `npm run start`.
+4. Paste the Google Web Client ID into the `Sources` section once, or embed it in the `ghostwriter-google-client-id` meta tag for a production build.
+5. Use `Connect Gmail` or `Connect Docs` to authorize directly in the browser popup.
+
+Detailed setup steps live in `docs/google-oauth-setup.md`.
+
+## How to use the style profile MVP
+
+1. Connect a source in the `Sources` section or paste writing samples manually.
+2. Paste a draft into the "Current draft" field.
+3. Click `Build profile`.
+4. Review the detected style and rewrite suggestions.
 
 ## Useful scripts
 
-- `npm run start` starts a simple local static server on port `8000`
+- `npm run start` starts the local app server on port `8000`
 - `npm run check` runs JavaScript syntax checks across the MVP files
 
 ## How to load the extension
@@ -68,7 +85,7 @@ The extension scaffold currently detects editable fields and prepares the ground
 ## Recommended next steps
 
 1. Add a real persistence layer for style profiles.
-2. Add Gmail OAuth import with explicit consent and selective ingestion.
-3. Support manual uploads of exported text bundles from messaging apps.
-4. Add an LLM-backed rewrite step that is constrained by the extracted profile.
-5. Add side-by-side suggestion acceptance in the extension content script.
+2. Replace local browser config with a deployed frontend config so end users never see setup fields.
+3. Add Google Picker for Docs instead of URL-based imports.
+4. Support manual uploads of exported text bundles from messaging apps.
+5. Add an LLM-backed rewrite step that is constrained by the extracted profile.

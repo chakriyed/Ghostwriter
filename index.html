@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ghostwriter</title>
+    <meta name="ghostwriter-google-client-id" content="" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,11 +29,110 @@
         </div>
       </section>
 
+      <section class="panel sources-panel">
+        <div class="panel-header panel-header-inline">
+          <div>
+            <h2>Sources</h2>
+            <p>
+              Connect OAuth-backed sources first, then let imported writing feed
+              the live style profile.
+            </p>
+          </div>
+          <div id="sourceBanner" class="source-banner" hidden></div>
+        </div>
+
+        <div class="source-grid">
+          <article class="source-card source-card-wide">
+            <div class="source-head">
+              <h3>Google account</h3>
+              <span id="googleConfigPill" class="status-pill muted">Checking...</span>
+            </div>
+            <p id="googleConfigText">
+              Ghostwriter is checking whether browser-based Google authorization is ready.
+            </p>
+            <label class="field field-compact">
+              <span>Google Web Client ID</span>
+              <input
+                id="googleClientIdInput"
+                type="text"
+                placeholder="1234567890-abc123def456.apps.googleusercontent.com"
+              />
+            </label>
+            <p class="field-note field-note-tight">
+              End users should authorize directly in the popup. A Google client
+              secret is not used in this browser flow.
+            </p>
+            <div class="source-actions">
+              <button id="saveGoogleClientIdBtn" class="primary-btn">
+                Save client ID
+              </button>
+              <button id="clearGoogleClientIdBtn" class="secondary-btn">
+                Clear client ID
+              </button>
+            </div>
+            <div id="googleUserMeta" class="source-meta"></div>
+            <div class="source-actions">
+              <button id="disconnectGoogleBtn" class="secondary-btn">
+                Disconnect Google
+              </button>
+            </div>
+            <div id="googleScopeList" class="scope-list"></div>
+          </article>
+
+          <article class="source-card">
+            <div class="source-head">
+              <h3>Gmail sent mail</h3>
+              <span class="status-pill live">Browser OAuth</span>
+            </div>
+            <p id="gmailStatus">
+              Read-only access to recent sent messages for style backfill.
+            </p>
+            <div class="source-actions">
+              <button id="gmailConnectBtn" class="primary-btn">Connect Gmail</button>
+              <button id="gmailSyncBtn" class="secondary-btn" disabled>
+                Import sent mail
+              </button>
+            </div>
+            <div id="gmailPreviewList" class="source-preview-list"></div>
+          </article>
+
+          <article class="source-card">
+            <div class="source-head">
+              <h3>Google Docs</h3>
+              <span class="status-pill live">Browser OAuth</span>
+            </div>
+            <p id="docsStatus">
+              Connect Docs, then import long-form writing by document URL or ID.
+            </p>
+            <div class="source-actions">
+              <button id="docsConnectBtn" class="primary-btn">Connect Docs</button>
+            </div>
+            <label class="field field-compact">
+              <span>Document URL or ID</span>
+              <input
+                id="docsInput"
+                type="text"
+                placeholder="https://docs.google.com/document/d/..."
+              />
+            </label>
+            <div class="source-actions">
+              <button id="docsImportBtn" class="secondary-btn" disabled>
+                Import doc
+              </button>
+            </div>
+            <div id="docsPreview" class="source-preview-list"></div>
+          </article>
+        </div>
+      </section>
+
       <section class="workspace">
         <div class="panel panel-input">
           <div class="panel-header">
             <h2>Train the style profile</h2>
-            <p>Paste text from emails, notes, chats, or essays the user wrote.</p>
+            <p>
+              Paste text manually or let Gmail and Google Docs imports append
+              samples here automatically.
+            </p>
           </div>
 
           <label class="field">
@@ -42,6 +142,10 @@
               placeholder="Paste several paragraphs written by the user..."
             ></textarea>
           </label>
+          <p class="field-note">
+            Imported source text is added to this buffer so the profile updates
+            without a separate training step.
+          </p>
 
           <label class="field">
             <span>Current draft</span>
